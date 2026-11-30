@@ -1,29 +1,55 @@
 # RecallDSA
 
-Search DSA lessons from **Striver** and **Padho with Pratyush** in English or Hinglish. RecallDSA finds useful transcript moments and lets you jump straight to the matching video timestamp.
+**Ask in English or Hinglish. Jump to the exact second a DSA concept is explained.**
 
-<p align="center">
-  <img src="frontend/src/assets/RecallDSA%20Searchable%20Video%20Hero.png" alt="RecallDSA searchable video interface" width="100%" />
-</p>
+RecallDSA is a timestamped Video RAG (Retrieval-Augmented Generation) application for searching indexed YouTube playlists—such as **Striver’s A2Z DSA** and **Padho with Pratyush**—using semantic vector search, exact-phrase matching, and strict creator/playlist pre-filtering.
 
-## What it does
+---
 
-- Search indexed playlist captions with a natural-language question.
-- Get a short answer grounded in transcript excerpts, with video sources and timestamps.
-- Play a suggested video from the matching moment.
-- Search in English or Hinglish.
-- Add playlists to the knowledge base while keeping already indexed transcripts.
+## ✨ Features
 
-## Quick start
+- **English & Hinglish Search:** Powered by `intfloat/multilingual-e5-small` embeddings in Qdrant so queries like *"binary search kaise kaam karta hai?"* work out of the box.
+- **Strict Creator & Playlist Pre-Filtering:**
+  - Filter via UI chips (`All`, `Striver`, `Padho with Pratyush`) **or** natural language (e.g., *"median of two sorted array from Striver"*).
+  - Enforced at the Qdrant vector-index level (`KEYWORD` payload index on `playlist_ids`) and in the exact-phrase fallback so results never leak from other creators.
+- **YouTube Watch-Page UI:**
+  - Sticky top search bar with instant clear & submit.
+  - 16:9 embedded player (`youtube-nocookie.com`) that jumps directly to the matched `start_seconds` timestamp.
+  - Muted hover-intent (`300ms`) inline video previews on matched result cards.
+  - User-configurable **Top K** (`3`, `5`, `8`, `10`) results selector.
+- **Grounded AI Summaries:** Uses Groq (`openai/gpt-oss-120b`) with a scope gate and citation-backed answers grounded strictly in retrieved captions.
+- **Live Library Coverage (`/stats`):** Displays total indexed videos, caption passages, and per-playlist progress bars.
+- **Resilient Playlist Collector:** Paced YouTube caption ingestion with per-video progress tracking (`playlist_progress.json`) and an automatic rate-limit cooldown circuit breaker.
+
+---
+
+## 🏗️ Architecture
+
+```text
+React + Vite + Tailwind UI
+   │
+   ├── GET /stats ──▶ FastAPI (30s TTL cache) ──▶ Qdrant + playlist_progress.json
+   │
+   └── POST /ask  ──▶ Query & Creator Filter Resolver (rag_prj.py)
+                         │
+                         ├── Qdrant Vector Search (Pre-filtered by playlist_ids)
+                         ├── Exact Bigram Phrase Fallback (Scoped by playlist_ids)
+                         │
+                         ▼
+                      Groq LLM (Grounded Summary) ──▶ Answer + Timestamped Sources
+```
+
+---
+
+## 🚀 Quick Start
 
 ### Requirements
 
-- Python 3.11 or later
-- [uv](https://docs.astral.sh/uv/)
-- Node.js and npm
-- A Groq API key
+- **Python 3.11+** and [uv](https://docs.astral.sh/uv/)
+- **Node.js 18+** and `npm`
+- A **Groq API key**
 
-### 1. Install dependencies
+### 1. Install Backend Dependencies & Configure `.env`
 
 From the repository root:
 
@@ -38,65 +64,77 @@ GROQ_API_KEY=your_groq_api_key
 QDRANT_MODE=local
 ```
 
-Qdrant uses a local database under `data/qdrant` by default. Keep API keys in `.env`; do not put them in frontend environment variables or commit them.
+> By default, Qdrant stores data locally under `data/qdrant`. Keep API keys in `.env` and never expose them in frontend environment variables.
 
-### 2. Build the local vector index
+### 2. Build the Vector Index
 
-The repository includes transcript chunks in `knowledge.json`. Index them into the local Qdrant database:
+`knowledge.json` contains pre-chunked playlist transcripts. Index them into Qdrant (including the `playlist_ids` payload index):
 
 ```bash
 uv run python create_vector_db.py
 ```
 
-The first run downloads the embedding model used by FastEmbed and creates the vector index. Later runs add missing chunks. To recreate the collection from scratch, use `--rebuild`.
+- The first run downloads `intfloat/multilingual-e5-small` via FastEmbed and creates the collection.
+- Subsequent runs index only missing chunks and sync playlist memberships.
+- Use `--rebuild` to recreate the collection from scratch.
 
-### 3. Start the backend
-
-In one terminal, from the repository root:
+### 3. Start the Backend API
 
 ```bash
-uv run uvicorn api:app --reload
+uv run uvicorn api:app --reload --port 8000
 ```
 
-The API runs at `http://127.0.0.1:8000`; interactive API docs are at `http://127.0.0.1:8000/docs`.
+- API base URL: `http://127.0.0.1:8000`
+- Interactive Swagger docs: `http://127.0.0.1:8000/docs`
 
-### 4. Start the frontend
+### 4. Start the Frontend
 
 In a second terminal:
 
 ```bash
 cd frontend
-npm ci
+npm install
 npm run dev
 ```
 
-Open the Vite URL, usually `http://localhost:5173`.
+Open `http://localhost:5173` in your browser.
 
-## Add another playlist
+---
 
-Collect captions from a public YouTube playlist, then update the vector index:
+## ➕ Adding Another YouTube Playlist
+
+Collect captions from a public YouTube playlist in paced batches, then update Qdrant:
 
 ```bash
-uv run python create_knowledge.py "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+uv run python create_knowledge.py "https://www.youtube.com/playlist?list=YOUR_PLAYLIST_ID" --max-new-videos 5
 uv run python create_vector_db.py
 ```
 
-The collector keeps existing knowledge and skips videos already indexed. If YouTube blocks caption requests, rerun the same command later to retry videos that are still missing. Videos without accessible captions are skipped; RecallDSA does not transcribe audio. Use `--reset` only when you want to replace the knowledge file with the selected playlist.
+- Already-indexed videos are skipped automatically; progress is persisted in `playlist_progress.json`.
+- If YouTube returns HTTP `429` (rate limit), the collector stops safely and records a cooldown in `playlist_progress.json`.
 
-## How search works
+---
 
-1. `create_knowledge.py` turns playlist captions into timestamped transcript chunks in `knowledge.json`.
-2. `create_vector_db.py` embeds each chunk with `intfloat/multilingual-e5-small` and stores vectors and metadata in Qdrant.
-3. The FastAPI backend retrieves relevant captions and asks Groq to answer using that context.
-4. The frontend shows the answer and source videos; selecting a source opens the video at its timestamp.
+## 📡 API Reference
 
-## Deploy
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Health check (`{"status": "ok"}`) |
+| `GET` | `/stats` | Live Qdrant counts (`indexed_videos`, `indexed_chunks`) and per-playlist coverage |
+| `POST` | `/ask` | Body: `{ "statement": str, "top_k": 1..10, "playlist_ids"?: str[], "creator"?: str }` |
 
-For the Render API, Vercel frontend, and Qdrant Cloud setup, see [DEPLOYMENT.md](DEPLOYMENT.md).
+---
 
-## Stack
+## 🛠️ Tech Stack
 
-**Frontend:** Vite, JavaScript, CSS  
-**API:** FastAPI, Groq  
-**Retrieval:** Qdrant, FastEmbed, multilingual E5 embeddings  
-**Transcript collection:** yt-dlp, YouTube Transcript API
+- **Frontend:** React, Vite 6, Tailwind CSS v4, Lucide Icons
+- **Backend:** FastAPI, Pydantic, Uvicorn
+- **Retrieval & Embeddings:** Qdrant, FastEmbed (`intfloat/multilingual-e5-small`)
+- **LLM:** Groq (`openai/gpt-oss-120b`)
+- **Ingestion:** `yt-dlp`, `youtube-transcript-api`
+
+---
+
+## 🚢 Deployment
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deploying the API on **Render**, the frontend on **Vercel** (`frontend/vercel.json`), and vectors on **Qdrant Cloud**.
