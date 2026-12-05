@@ -34,7 +34,7 @@ Set these values in the Render service environment:
 | `QDRANT_API_KEY` | Your Qdrant Cloud key |
 | `FRONTEND_ORIGINS` | Your Vercel site URL, for example `https://your-site.vercel.app` |
 
-When the service is live, open its `/health` address. It should return `{"status":"ok"}`. `/docs` shows the API documentation.
+When the service is live, open its `/health` address. It should return `{"status":"ok"}`. `/stats` reports the number of unique videos and transcript chunks in the vector index; `/docs` shows the API documentation.
 
 ## 2. Deploy the frontend to Vercel
 
@@ -68,4 +68,4 @@ Open the local address printed by Vite (normally `http://localhost:5173`). The f
 
 ## Current transcript coverage
 
-The current knowledge file contains 6,719 chunks from 140 videos across the existing playlist and the Strivers A2Z DSA playlist. YouTube blocked caption requests during collection, so rerun `create_knowledge.py` with the playlist URL later to retry the remaining videos; already indexed videos are skipped.
+The current knowledge file contains 8,374 chunks from 208 unique videos. Striver A2Z has 316 videos; captions are available for 109, with 207 pending. Padho with Pratyush has 125 unique videos; 93 have captions, 31 are pending, and the Bellman-Ford video is indexed as title-only because YouTube is rate limiting caption downloads. `playlist_progress.json` records per-video status. Rerun `create_knowledge.py` with a playlist URL to retry pending videos, then run `create_vector_db.py` to sync chunks and playlist membership into Qdrant.

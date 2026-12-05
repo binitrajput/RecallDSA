@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient, models
 
-from vector_store import COLLECTION, QDRANT_DIR, get_qdrant_client
+from vector_store import COLLECTION, QDRANT_DIR, ensure_playlist_payload_index, get_qdrant_client
 
 
 ROOT = Path(__file__).resolve().parent
@@ -64,6 +64,44 @@ def stored_chunk_ids(db: QdrantClient) -> set[str]:
             return found
 
 
+def sync_playlist_memberships(db: QdrantClient, records: list[dict[str, Any]]) -> None:
+    """Update playlist labels on existing points without re-embedding their text."""
+    membership_by_chunk = {
+        str(record["chunk_id"]): sorted(set(record.get("playlist_ids", [])))
+        for record in records
+        if record.get("playlist_ids")
+    }
+    if not membership_by_chunk:
+        return
+
+    points_by_membership: dict[tuple[str, ...], list[int | str]] = {}
+    offset: Any = None
+    while True:
+        points, offset = db.scroll(
+            collection_name=COLLECTION,
+            limit=512,
+            offset=offset,
+            with_payload=["chunk_id", "playlist_ids"],
+            with_vectors=False,
+        )
+        for point in points:
+            payload = point.payload or {}
+            chunk_id = str(payload.get("chunk_id", ""))
+            desired = membership_by_chunk.get(chunk_id)
+            if desired is None or sorted(payload.get("playlist_ids", [])) == desired:
+                continue
+            points_by_membership.setdefault(tuple(desired), []).append(point.id)
+        if offset is None:
+            break
+
+    for membership, point_ids in points_by_membership.items():
+        db.set_payload(
+            collection_name=COLLECTION,
+            points=point_ids,
+            payload={"playlist_ids": list(membership)},
+        )
+
+
 def create_vector_db(rebuild: bool = False) -> None:
     records = read_knowledge()
     record_ids = {str(record["chunk_id"]) for record in records}
@@ -84,9 +122,11 @@ def create_vector_db(rebuild: bool = False) -> None:
             collection_name=COLLECTION,
             vectors_config=models.VectorParams(size=EMBEDDING_SIZE, distance=models.Distance.COSINE),
         )
+    ensure_playlist_payload_index(db)
 
     records_to_add = [record for record in records if str(record["chunk_id"]) not in existing_ids]
     if not records_to_add:
+        sync_playlist_memberships(db, records)
         db.close()
         destination = os.getenv("QDRANT_URL") or str(QDRANT_DIR)
         print(f"Vector DB is up to date: {len(records)} chunks in {destination}.")
@@ -120,6 +160,7 @@ def create_vector_db(rebuild: bool = False) -> None:
         db.upsert(collection_name=COLLECTION, points=points)
 
     total = db.count(collection_name=COLLECTION, exact=True).count
+    sync_playlist_memberships(db, records)
     db.close()
     destination = os.getenv("QDRANT_URL") or str(QDRANT_DIR)
     print(f"Indexed {total} chunks in {destination}.")

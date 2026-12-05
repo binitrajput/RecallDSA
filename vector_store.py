@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from dotenv import load_dotenv
-from qdrant_client import QdrantClient
+from qdrant_client import QdrantClient, models
 
 
 ROOT = Path(__file__).resolve().parent
@@ -43,3 +43,18 @@ def get_qdrant_client() -> QdrantClient:
         raise RuntimeError("QDRANT_URL and QDRANT_API_KEY are required when QDRANT_MODE=cloud.")
     QDRANT_DIR.parent.mkdir(parents=True, exist_ok=True)
     return QdrantClient(path=str(QDRANT_DIR))
+
+
+def ensure_playlist_payload_index(db: QdrantClient) -> None:
+    """Ensure Qdrant has a KEYWORD payload index on playlist_ids for strict pre-filtering."""
+    if not db.collection_exists(COLLECTION):
+        return
+    try:
+        db.create_payload_index(
+            collection_name=COLLECTION,
+            field_name="playlist_ids",
+            field_schema=models.PayloadSchemaType.KEYWORD,
+        )
+    except Exception:
+        # Index may already exist or local in-memory Qdrant may not require it.
+        pass

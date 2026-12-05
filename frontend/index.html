@@ -1,86 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f7ff" />
-    <meta name="description" content="Search playlist transcripts and jump to the video moment that answers your question." />
-    <title>RecallDSA — Find the moment</title>
+    <meta name="theme-color" content="#f0f1f4" />
+    <meta
+      name="description"
+      content="Ask in English or Hinglish. Search indexed DSA playlist transcripts and jump to the exact second it's explained."
+    />
+    <title>RecallDSA — Find the moment that matters</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
-  <body>
-    <main class="page-shell">
-      <header class="topbar">
-        <a class="brand" href="/" aria-label="RecallDSA home">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="M6.5 4.8v14.4L19 12 6.5 4.8Z" />
-              <text x="10.4" y="14.6">R</text>
-            </svg>
-          </span>
-          <span>Recall<span class="brand-light">DSA</span></span>
-        </a>
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="#ask-form">Search</a>
-          <a href="#player-panel">Video player</a>
-        </nav>
-        <span class="top-note"><span class="status-dot" aria-hidden="true"></span> Transcript search</span>
-      </header>
-
-      <div class="main-layout">
-        <section class="left-panel" aria-label="Search video library">
-          <section class="hero" aria-labelledby="page-title">
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> STRIVER’S + PADHO WITH PRATYUSH, SEARCHABLE</p>
-            <h1 id="page-title">Find the moment<br />that <span>matters.</span></h1>
-            <p class="intro">Ask in English or Hinglish. Jump to the exact second it’s explained.</p>
-
-            <form id="ask-form" class="search-card">
-              <label for="statement">What are you looking for?</label>
-              <textarea id="statement" name="statement" rows="2" maxlength="2000"
-                placeholder="e.g. Where does the speaker explain binary search?" required></textarea>
-              <div class="form-bottom">
-                <span class="hint">Searches indexed playlist captions</span>
-                <button id="submit-button" type="submit">
-                  <span>Find it</span>
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" /></svg>
-                </button>
-              </div>
-            </form>
-            <p id="status" class="status" role="status" aria-live="polite"></p>
-          </section>
-
-          <section id="results" class="results" aria-label="Search results" hidden>
-            <div class="results-heading">
-              <div>
-                <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> SEARCH RESULTS</p>
-                <h2>Here’s what we found</h2>
-              </div>
-              <span id="source-count" class="source-count"></span>
-            </div>
-            <p id="search-message" class="search-message" role="status" aria-live="polite" hidden></p>
-            <div id="sources" class="source-list" aria-label="Suggested videos"></div>
-          </section>
-        </section>
-
-        <aside id="player-panel" class="player-panel" aria-label="YouTube video player">
-          <div class="player-heading">
-            <div>
-              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> VIDEO PLAYER</p>
-              <h2 id="player-title">Choose a suggested video</h2>
-            </div>
-            <span id="player-time" class="timestamp"></span>
-          </div>
-          <div class="video-frame">
-            <div id="player-placeholder" class="player-placeholder">
-              <span class="play-icon" aria-hidden="true">▶</span>
-              <span>Your video will play here</span>
-              <small>Search, then choose a suggested link</small>
-            </div>
-            <iframe id="video-player" title="Matching YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <p class="player-hint">The video starts when you choose a result.</p>
-        </aside>
-      </div>
-    </main>
-    <script type="module" src="/src/main.js"></script>
+  <body class="bg-[#F0F1F4] text-[#111111] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
