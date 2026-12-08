@@ -27,7 +27,7 @@ MAX_AVATAR_LENGTH = 500_000
 
 def _get_auth_secret() -> bytes:
     load_dotenv(ROOT / ".env")
-    secret = os.getenv("AUTH_SECRET") or os.getenv("GROQ_API_KEY") or "recalldsa-dev-secret-change-me"
+    secret = os.getenv("AUTH_SECRET") or os.getenv("GROQ_API_KEY") or "recallconcepts-dev-secret-change-me"
     return secret.encode("utf-8")
 
 

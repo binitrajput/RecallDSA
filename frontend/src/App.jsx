@@ -5,8 +5,8 @@ import { SearchResults } from "./components/SearchResults";
 import { VideoPlayerCard } from "./components/VideoPlayerCard";
 import { API_URL, getVideoId } from "./utils/youtube";
 
-const AUTH_TOKEN_KEY = "recalldsa_auth_token";
-const GUEST_AVATAR_KEY = "recalldsa_guest_avatar";
+const AUTH_TOKEN_KEY = "recallconcepts_auth_token";
+const GUEST_AVATAR_KEY = "recallconcepts_guest_avatar";
 
 export default function App() {
   const [statement, setStatement] = useState("");

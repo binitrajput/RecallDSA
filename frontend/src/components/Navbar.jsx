@@ -38,7 +38,7 @@ export function Navbar({
             <Play className="h-4 w-4 fill-current translate-x-[0.5px]" />
           </span>
           <span className="hidden sm:inline">
-            Recall<span className="text-[#FF0000]">DSA</span>
+            Recall<span className="text-[#FF0000]">Concepts</span>
           </span>
         </a>
 

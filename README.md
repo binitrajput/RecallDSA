@@ -1,8 +1,8 @@
-# RecallDSA
+# RecallConcepts
 
-**Ask in English or Hinglish. Jump to the exact second a DSA concept is explained.**
+**Ask in English or Hinglish. Jump to the exact second a concept is explained.**
 
-RecallDSA is a timestamped Video RAG (Retrieval-Augmented Generation) application for searching indexed YouTube playlists—such as **Striver’s A2Z DSA** and **Padho with Pratyush**—using semantic vector search, exact-phrase matching, and strict creator/playlist pre-filtering.
+RecallConcepts is a timestamped Video RAG (Retrieval-Augmented Generation) application for searching indexed YouTube playlists—such as **Striver’s A2Z DSA** and **Padho with Pratyush**—using semantic vector search, exact-phrase matching, and strict creator/playlist pre-filtering.
 
 ---
 

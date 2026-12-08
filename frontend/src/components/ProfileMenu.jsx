@@ -122,7 +122,7 @@ export function ProfileMenu({
         </button>
       )}
 
-      {/* Profile Avatar Trigger (Default Neutral User Icon, NOT RecallDSA logo) */}
+      {/* Profile Avatar Trigger (Default Neutral User Icon, NOT RecallConcepts logo) */}
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

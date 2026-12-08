@@ -168,7 +168,7 @@ def parse_vtt(path: Path) -> list[dict[str, Any]]:
 
 def fetch_ytdlp_captions(video_id: str, languages: list[str]) -> list[dict[str, Any]]:
     """Fallback to YouTube auto-captions when youtube-transcript-api is rate limited."""
-    with tempfile.TemporaryDirectory(prefix="recalldsa-captions-") as temp_dir:
+    with tempfile.TemporaryDirectory(prefix="recallconcepts-captions-") as temp_dir:
         options: dict[str, Any] = {
             "quiet": True,
             "no_warnings": True,
