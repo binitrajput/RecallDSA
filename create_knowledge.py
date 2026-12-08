@@ -30,6 +30,7 @@ PLAYLIST_TITLES = {
     "PLbJhGqY-mq47k_WLUtzVjmarUm1EuXPj2": "Padho with Pratyush",
     "PL1F076D1A98071E24": "Digital Image Processing",
     "PLTu1zJAeLC0QtJ7hCoD0JW-_QjE_7Ec7W": "Bhagavad Gita Chapter 15",
+    "PLW4OpyGE0RdY": "Padho with Pratyush — AI Engineering",
 }
 
 

@@ -21,14 +21,19 @@ from vector_store import COLLECTION, ensure_playlist_payload_index, get_qdrant_c
 ROOT = Path(__file__).resolve().parent
 PLAYLIST_PROGRESS_FILE = ROOT / "playlist_progress.json"
 EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
-OUT_OF_SCOPE_RESPONSE = "Please ask anything about DSA playlist."
+OUT_OF_SCOPE_RESPONSE = "Please ask anything about the indexed playlists."
 _payload_index_ensured = False
 
 CREATOR_ALIASES: dict[str, tuple[str, ...]] = {
     "striver": ("striver", "takeuforward", "take u forward", "raj vikramaditya", "a2z dsa"),
-    "pratyush": ("padho with pratyush", "pratyush"),
+    "pratyush": ("padho with pratyush", "pratyush", "ai engineering"),
     "dip": ("digital image processing", "nptel"),
     "gita": ("bhagavad gita", "chapter 15", "gita"),
+    "ai": ("ai engineering", "llm", "rag"),
+}
+
+CREATOR_PLAYLIST_IDS: dict[str, tuple[str, ...]] = {
+    "pratyush": ("PLbJhGqY-mq47k_WLUtzVjmarUm1EuXPj2", "PLW4OpyGE0RdY"),
 }
 QUERY_STOP_WORDS = {
     "a", "an", "and", "are", "at", "does", "find", "for", "from", "how", "in",
@@ -76,9 +81,16 @@ def _match_playlists_by_term(term: str) -> tuple[list[str], str | None]:
 
     matched_ids: list[str] = []
     matched_titles: list[str] = []
+    for canonical, pids in CREATOR_PLAYLIST_IDS.items():
+        if lowered == canonical or lowered in CREATOR_ALIASES.get(canonical, ()):
+            for pid in pids:
+                if pid in catalog and pid not in matched_ids:
+                    matched_ids.append(pid)
+                    matched_titles.append(catalog[pid])
+
     for pid, title in catalog.items():
         title_cf = title.casefold()
-        if any(cand in title_cf for cand in candidate_terms):
+        if pid not in matched_ids and any(cand in title_cf for cand in candidate_terms):
             matched_ids.append(pid)
             matched_titles.append(title)
 

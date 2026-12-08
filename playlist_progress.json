@@ -1948,9 +1948,189 @@
           "status": "transcribed"
         }
       }
+    },
+    "PLW4OpyGE0RdY": {
+      "playlist_id": "PLW4OpyGE0RdY",
+      "title": "Padho with Pratyush — AI Engineering",
+      "url": "https://www.youtube.com/playlist?list=PLW4OpyGE0RdY",
+      "total_videos": 43,
+      "videos": {
+        "ahaLgJr3HcU": {
+          "title": "I Will Make You An AI Engineer In 10 Weeks | No Maths No Theory",
+          "status": "transcribed"
+        },
+        "ruxb9RjAv4E": {
+          "title": "Free AI Engineer Course | 8 Weeks | Episode 01: Intro + Setup",
+          "status": "transcribed"
+        },
+        "Vl2WcqdizZ0": {
+          "title": "Episode 02: Understand Your First LLM Call | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "aF0IK2sIQyY": {
+          "title": "Ep 03: I Love You! System Role + Temperature | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "e7oU6ZCvRrw": {
+          "title": "Episode 04 : Tokens Explained | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "j7Re_09T-co": {
+          "title": "Ep:05-Pydantic+JSON | AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "9Ojj6tTYI9c": {
+          "title": "Ep 06: Our First AI Mini Project | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "hveoP-ioP9I": {
+          "title": "Ep 07: Prompt Engineering in 30 mins | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "solZdnrrtG4": {
+          "title": "Episode 08: ReAct Intro to AI Agents | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "-aOdRksvZSo": {
+          "title": "Free AI Engineer Course | 8 Weeks | Episode 09: Prompt Chaining",
+          "status": "transcribed"
+        },
+        "U9za_updCsw": {
+          "title": "Ep 10: Streaming (Like ChatGPT) | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "8eACtzJnAoU": {
+          "title": "Ep 11: You Have All The Tools Now | Here's Your Challenge | AI Enginner Series",
+          "status": "transcribed"
+        },
+        "l-WFxXyM66s": {
+          "title": "Ep 11: Personal Portfolio AI (Mini Project) | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "HA-VXeBwmgs": {
+          "title": "Only These 12 Are Your Competition ! Week 2 AI Project Review",
+          "status": "transcribed"
+        },
+        "dU5Nz-sMTdk": {
+          "title": "12. What is RAG | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "hSDo59FppOU": {
+          "title": "How I Automated My Entire Job Search | SBKI JOB LGEGI",
+          "status": "transcribed"
+        },
+        "fqf4pdGCev0": {
+          "title": "Ep 13. Embeddings Without MATH | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "cCAu3dFtoQ8": {
+          "title": "Ep 14 | Build Your First RAG SYSTEM! | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "7bxSYeNSWmQ": {
+          "title": "15 | Quadrant Vector Database | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "ZCNayichcKE": {
+          "title": "Multi-Tenant RAG with Qdrant | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "Z9CI_OVhXNs": {
+          "title": "I converted my 60 Hour DSA Playlist to a RAG!",
+          "status": "transcribed"
+        },
+        "bm_0jH5ve8U": {
+          "title": "Chunking Strategies for RAG | Free AI Engineer Course | 8 Weeks",
+          "status": "transcribed"
+        },
+        "KhHr4Y6v2TE": {
+          "title": "RAG Evaluation | The Most Imp AI Interview Question",
+          "status": "transcribed"
+        },
+        "2CJAXE2JrsI": {
+          "title": "Why Can't LLMs Do Basic MATHS!",
+          "status": "transcribed"
+        },
+        "RNj0AY4VueA": {
+          "title": "Our First AI Agent | AI Engineer Course",
+          "status": "transcribed"
+        },
+        "shSIHIpFjZY": {
+          "title": "OpenAI Is Lying to US! Full Truth About ARC AGI 3 Test",
+          "status": "transcribed"
+        },
+        "VlvVpDZuykA": {
+          "title": "The Easiest Video On LangGraph",
+          "status": "pending"
+        },
+        "ZvYU7OlLAAE": {
+          "title": "LangGraph Implementation | AI Engineer Course",
+          "status": "pending"
+        },
+        "Z3TGVruFSVI": {
+          "title": "Week 4 Mini Project langgraph | Design Your Restaurant AI Agent",
+          "status": "pending"
+        },
+        "lv_jSHwnDeI": {
+          "title": "Build Your First LangGraph Agent | AI Engineer Series Mini Project",
+          "status": "pending"
+        },
+        "F-Rz0EpBsfc": {
+          "title": "Intro To Multi-Agent Systems | AI Engineer in 8 Weeks Series",
+          "status": "pending"
+        },
+        "Uf71it2BKgQ": {
+          "title": "Build Multi-Agent Ai system From Scratch | Ai Engineer Series",
+          "status": "pending"
+        },
+        "teKavsgzpyo": {
+          "title": "Enough For Any AI Agent Evaluation Interview | AI Engineer Series",
+          "status": "pending"
+        },
+        "Wj5bX2uva4E": {
+          "title": "How (NOT) To Cheat In Online Coding Rounds | Ai Engineer Series",
+          "status": "pending"
+        },
+        "XstMQwKpxcA": {
+          "title": "Best Explanation Of MCP On The Internet",
+          "status": "pending"
+        },
+        "anvXVT46Oog": {
+          "title": "Build Your Own MCP Server and Connect it To Claude",
+          "status": "pending"
+        },
+        "5mnBxySd_xU": {
+          "title": "Week 5 Major Project | Design Your Coding Agent",
+          "status": "pending"
+        },
+        "d_nb60ZigPU": {
+          "title": "Week5  Project : Coding Agent | AI Engineer Series",
+          "status": "pending"
+        },
+        "5byRqd6mLs0": {
+          "title": "Most Imp For Any AI Engineer Interview",
+          "status": "pending"
+        },
+        "sPounA3bkJk": {
+          "title": "Watch This before Any AI Eng Interview | AI Concepts Revision",
+          "status": "pending"
+        },
+        "HBGzPkFbk8I": {
+          "title": "Why ChatGPT Doesn't Allow Sex**l Content | Eval Observability Guardrails Practical",
+          "status": "pending"
+        },
+        "gZT-ApWAw84": {
+          "title": "Deployment Explained Like Never Before | AI Engineering Series",
+          "status": "pending"
+        },
+        "S4n96IqQLtg": {
+          "title": "Only For Educational Purposes! Blue vs Red",
+          "status": "pending"
+        }
+      }
     }
   },
-  "global_retry_after_utc": "2026-11-29T14:48:00.063054+00:00",
-  "rate_limit_cooldown_hours": 48,
-  "last_youtube_request_at_utc": "2026-11-27T14:47:59.286124+00:00"
+  "last_youtube_request_at_utc": "2026-12-08T15:21:16.155952+00:00",
+  "global_retry_after_utc": "2026-12-09T15:21:18.424809+00:00",
+  "rate_limit_cooldown_hours": 24
 }
