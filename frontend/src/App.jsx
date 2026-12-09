@@ -114,7 +114,9 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
-    async function loadIndexStats() {
+    let retryTimer = null;
+
+    async function loadIndexStats(attempt = 1) {
       try {
         const response = await fetch(`${API_URL}/stats`);
         if (!response.ok) throw new Error("Index stats unavailable");
@@ -124,12 +126,18 @@ export default function App() {
         setStatsStatus("Live index");
       } catch {
         if (!active) return;
-        setStatsStatus("Index status unavailable");
+        if (attempt < 5) {
+          setStatsStatus("Waking up server…");
+          retryTimer = setTimeout(() => loadIndexStats(attempt + 1), 4000);
+        } else {
+          setStatsStatus("Index status unavailable");
+        }
       }
     }
     loadIndexStats();
     return () => {
       active = false;
+      if (retryTimer) clearTimeout(retryTimer);
     };
   }, []);
 
